@@ -43,6 +43,10 @@
     <a href="#servicios">Servicios</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#contacto">Contacto</a>
+    <button class="auth-nav-button" id="open-login" type="button">Iniciar sesión</button>
+    <button class="auth-nav-button auth-nav-primary" id="open-register" type="button">Registrarse</button>
+    <button class="auth-nav-button" id="sign-out" type="button" hidden>Cerrar sesión</button>
+    <span class="auth-user-label" id="auth-user-label" hidden></span>
     <a class="nav-cta" href="#contacto">
       Hablemos <span>↗</span>
     </a>
@@ -352,6 +356,41 @@
 </main>
 
 
+
+<!-- AUTENTICACIÓN MANHATTAN PRO -->
+<div class="auth-modal" id="auth-modal" aria-hidden="true">
+  <div class="auth-backdrop" data-close-auth></div>
+  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="auth-close" type="button" aria-label="Cerrar ventana" data-close-auth>×</button>
+    <div class="auth-brand-mark">M</div>
+    <p class="auth-eyebrow">MANHATTAN PRO SPA</p>
+    <h2 id="auth-title">Bienvenido a Manhattan Pro</h2>
+    <p class="auth-description" id="auth-description">Accede a tu cuenta o crea una nueva para formar parte de nuestra comunidad.</p>
+    <div class="auth-tabs" role="group" aria-label="Tipo de acceso">
+      <button type="button" class="auth-tab is-active" data-auth-mode="login">Iniciar sesión</button>
+      <button type="button" class="auth-tab" data-auth-mode="register">Registrarse</button>
+    </div>
+    <form id="auth-form">
+      <label class="auth-field" id="auth-name-field" hidden>
+        <span>Nombre completo</span>
+        <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" minlength="2">
+      </label>
+      <label class="auth-field">
+        <span>Correo electrónico</span>
+        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+      </label>
+      <label class="auth-field" id="auth-password-field">
+        <span>Contraseña</span>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+      </label>
+      <button class="auth-submit" id="auth-submit" type="submit">Iniciar sesión <span>↗</span></button>
+    </form>
+    <button class="auth-forgot" id="auth-forgot" type="button">¿Olvidaste tu contraseña?</button>
+    <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+    <p class="auth-legal">Al continuar, aceptas utilizar los servicios de Manhattan Pro SPA de forma responsable.</p>
+  </section>
+</div>
+
 <!-- ==================================
      FOOTER
 =================================== -->
@@ -384,15 +423,7 @@
      JAVASCRIPT
 =================================== -->
 
-<script src="js/script.js"></script>
-
-<script>
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-</script>
+<script type="module" src="js/script.js"></script>
 
 </body>
 </html>
