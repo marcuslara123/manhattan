@@ -1,0 +1,493 @@
+
+/* ==========================================
+   MANHATTAN PRO SPA
+   DESARROLLO COMERCIAL
+========================================== */
+
+:root {
+  --dc-gold: #c9a45c;
+  --dc-black: #101010;
+  --dc-dark: #191919;
+  --dc-white: #ffffff;
+  --dc-gray: #aaa;
+}
+
+/* EVITAR DESBORDAMIENTOS */
+
+.dc-hero,
+.dc-intro,
+.dc-value,
+.dc-services,
+.dc-methodology,
+.dc-statement,
+.contact {
+  overflow: hidden;
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+========================================== */
+
+.dc-hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 12, 12, 0.96),
+      rgba(12, 12, 12, 0.65)
+    ),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")
+    center / cover no-repeat;
+}
+
+.dc-hero .hero-content {
+  max-width: 850px;
+}
+
+.dc-hero .hero-copy {
+  max-width: 650px;
+}
+
+/* ==========================================
+   INTRODUCCIÓN
+========================================== */
+
+.dc-intro {
+  background: var(--dc-black);
+}
+
+.dc-intro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.dc-intro-grid h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(35px, 4.5vw, 58px);
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  font-weight: 700;
+}
+
+.dc-intro-grid h2 span {
+  color: var(--dc-gold);
+}
+
+.dc-intro-text p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.dc-intro-text .text-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--dc-gold);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.dc-intro-text .text-link:hover {
+  color: white;
+}
+
+/* ==========================================
+   PROPUESTA DE VALOR
+========================================== */
+
+.dc-value {
+  background: #171717;
+}
+
+.dc-value-heading {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 65px;
+  margin-bottom: 55px;
+}
+
+.dc-value-heading h2,
+.dc-method-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(34px, 4.5vw, 55px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.dc-value-heading h2 span,
+.dc-method-heading h2 span {
+  color: var(--dc-gold);
+}
+
+.dc-value-heading p,
+.dc-method-heading p {
+  color: var(--dc-gray);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.dc-value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.dc-value-card {
+  padding: 30px 25px;
+  min-height: 260px;
+  border: 1px solid #353535;
+  background: #1d1d1d;
+  transition: 0.35s;
+}
+
+.dc-value-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--dc-gold);
+}
+
+.dc-number {
+  color: var(--dc-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dc-value-card h3 {
+  margin: 32px 0 15px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+}
+
+.dc-value-card p {
+  color: var(--dc-gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   SERVICIOS
+========================================== */
+
+.dc-services {
+  background: var(--dc-black);
+}
+
+.dc-services .section-heading {
+  margin-bottom: 45px;
+}
+
+.dc-services .section-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(35px, 4.5vw, 57px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.dc-services .section-heading h2 span {
+  color: var(--dc-gold);
+}
+
+.dc-services .section-heading p {
+  color: var(--dc-gray);
+  font-size: 15px;
+  max-width: 620px;
+  margin-top: 22px;
+  line-height: 1.8;
+}
+
+.dc-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.dc-service-card {
+  position: relative;
+  padding: 32px;
+  min-height: 290px;
+  background: #191919;
+  border: 1px solid #303030;
+  transition: 0.35s;
+}
+
+.dc-service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dc-gold);
+  background: #202020;
+}
+
+.dc-service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dc-gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.dc-service-card h3 {
+  margin: 45px 0 18px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.dc-service-card p {
+  color: var(--dc-gray);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   METODOLOGÍA
+========================================== */
+
+.dc-methodology {
+  background: #191919;
+}
+
+.dc-method-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: end;
+  gap: 65px;
+  margin-bottom: 60px;
+}
+
+.dc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dc-step {
+  padding-top: 28px;
+  border-top: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: 0.3s;
+}
+
+.dc-step:hover {
+  border-color: var(--dc-gold);
+}
+
+.dc-step > span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--dc-gold);
+}
+
+.dc-step h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.dc-step p {
+  color: var(--dc-gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   BANNER FILOSOFÍA
+========================================== */
+
+.dc-statement {
+  position: relative;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+}
+
+.dc-statement .statement-bg {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.95),
+      rgba(10, 10, 10, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85")
+    center / cover no-repeat;
+}
+
+.dc-statement .statement-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.dc-statement h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(35px, 5vw, 62px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.dc-statement h2 span {
+  color: var(--dc-gold);
+}
+
+.dc-statement p {
+  max-width: 600px;
+  color: #ccc;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+/* ==========================================
+   CONTACTO
+========================================== */
+
+.dc-contact-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dc-back-link {
+  display: block;
+  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #94733a;
+  transition: 0.3s;
+}
+
+.dc-back-link:hover {
+  color: #171717;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .dc-value-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dc-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dc-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .dc-intro-grid,
+  .dc-value-heading,
+  .dc-method-heading {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .dc-value-grid,
+  .dc-service-grid,
+  .dc-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-value-card {
+    min-height: auto;
+  }
+
+  .dc-service-card {
+    min-height: 245px;
+  }
+
+  .dc-step {
+    gap: 18px;
+  }
+
+  .dc-statement {
+    min-height: 480px;
+  }
+
+  .dc-intro-grid h2 {
+    font-size: 37px;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .dc-intro-grid h2 {
+    font-size: 32px;
+  }
+
+  .dc-service-card {
+    padding: 25px;
+  }
+
+}
+
+/* CORRECCIÓN DE VISIBILIDAD DE TEXTOS */
+.dc-value-card h3,
+.dc-value-card h4,
+.dc-value-card p,
+.dc-service-card h3,
+.dc-service-card h4,
+.dc-service-card p,
+.dc-step h3,
+.dc-step h4,
+.dc-step p {
+    color: #ffffff !important;
+}
+
+/* Títulos destacados en dorado */
+.dc-value-card h3,
+.dc-value-card h4 {
+    color: #c9a45c !important;
+}
+
+/* Evitar textos oscuros en las secciones */
+.dc-intro-grid h2,
+.dc-intro-grid h3,
+.dc-intro-grid p {
+    color: #ffffff;
+}
+/* CORRECCIÓN DE TÍTULOS Y TEXTOS OSCUROS */
+.dc-intro h1,
+.dc-intro h2,
+.dc-intro h3,
+.dc-intro p,
+.dc-intro-grid h1,
+.dc-intro-grid h2,
+.dc-intro-grid h3,
+.dc-intro-grid p {
+    color: #ffffff !important;
+}
+
+/* Títulos de secciones */
+.dc-section-title,
+.dc-intro .section-title {
+    color: #ffffff !important;
+}
+
+/* FIX DEFINITIVO: TEXTO DE NUESTRA METODOLOGÍA */
+.dc-steps h2,
+.dc-steps h2 *,
+.dc-steps h2 span,
+.dc-steps h2 strong,
+.dc-steps h2 em {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
