@@ -16,3 +16,27 @@ footer{padding:35px 8%;background:#131416;color:#bbb;display:flex;align-items:ce
 @media(max-width:1100px){.site-header{padding:0 5%}.site-header nav{gap:13px}.service-grid{grid-template-columns:repeat(2,1fr)}.section{padding:90px 6%}.hero{padding-left:6%}.hero-foot{left:6%;right:6%}}
 @media(max-width:800px){.site-header{height:76px}.menu-toggle{display:block}.site-header nav{display:none;position:absolute;top:76px;left:0;right:0;background:#17181a;padding:22px 6%;flex-direction:column;align-items:stretch;gap:17px;border-bottom:1px solid #343434}.site-header nav.open{display:flex}.site-header nav>a{text-align:center;padding:5px}.site-header nav .auth-nav-button{width:100%;text-align:center}.site-header nav .auth-user-label{max-width:100%;text-align:center}.hero{min-height:660px;height:auto;padding:145px 6% 115px;background-position:62% center}.hero h1{font-size:clamp(42px,11vw,66px)}.hero-copy{font-size:14px}.hero-foot{left:6%;right:6%;font-size:8px}.section{padding:75px 6%}.intro-grid,.contact-grid,.process-grid{grid-template-columns:1fr;gap:25px;margin-top:32px}.intro h2,.section-heading h2,.contact h2,.process h2{font-size:39px}.section-heading{display:block;margin:30px 0}.section-heading>p{margin-top:18px}.service-grid{grid-template-columns:1fr}.service-card{min-height:290px}.process-list{margin-top:12px}.statement{min-height:470px}.statement-content{padding:75px 6%}.statement h2{font-size:40px}.email{font-size:15px}footer{padding:28px 6%;flex-direction:column;align-items:flex-start;gap:18px}.hero-actions .button{width:100%;justify-content:space-between}.auth-panel{padding:34px 25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+
+/* ACCESO OBLIGATORIO MANHATTAN PRO */
+html.mp-auth-pending body > *:not(#auth-modal),
+body.auth-required > *:not(#auth-modal) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.mp-auth-pending #auth-modal,
+body.auth-required #auth-modal {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html.mp-auth-pending #auth-modal .auth-close,
+body.auth-required #auth-modal .auth-close,
+html.mp-auth-pending #auth-modal [data-close-auth],
+body.auth-required #auth-modal [data-close-auth] {
+  display: none !important;
+}
+html.mp-auth-pending,
+body.auth-required {
+  background: #101010;
+}

@@ -1,9 +1,9 @@
-/* Manhattan Pro SPA — autenticación Supabase (script clásico, sin imports ES modules) */
+/* Manhattan Pro SPA — autenticación obligatoria con Supabase */
 (() => {
   "use strict";
 
   const SUPABASE_URL = "https://dzhkmircaybmeomcvvsu.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hYxmnntI35_X_4MyOtCxdLw_WflrDxoh";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hYxmnntI35X_4MyOtCxdLw_WflrDxoh";
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -26,9 +26,17 @@
     const registerButton = $("#open-register");
     const logoutButton = $("#sign-out");
     const userLabel = $("#auth-user-label");
+    const closeControls = $$("[data-close-auth]");
+
+    if (!modal || !form) {
+      console.error("Manhattan Pro: falta el formulario de autenticación en esta página.");
+      return;
+    }
 
     let mode = "login";
-    let supabaseClient = null;
+    let client = null;
+    let currentUser = null;
+    let authReady = false;
 
     function showMessage(text = "", type = "info") {
       if (!message) return;
@@ -42,33 +50,43 @@
       const resetting = mode === "reset";
       const updating = mode === "update-password";
 
-      modeButtons.forEach(button => button.classList.toggle("is-active", button.dataset.authMode === mode));
+      modeButtons.forEach(button => {
+        button.classList.toggle("is-active", button.dataset.authMode === mode);
+        button.setAttribute("aria-pressed", String(button.dataset.authMode === mode));
+      });
+
       if (nameField) nameField.hidden = !registering;
       if (nameInput) nameInput.required = registering;
       if (passwordField) passwordField.hidden = resetting;
       if (passwordInput) {
         passwordInput.required = !resetting;
         passwordInput.autocomplete = updating ? "new-password" : "current-password";
-        passwordInput.placeholder = updating ? "Nueva contraseña" : "Tu contraseña";
+        passwordInput.placeholder = updating ? "Nueva contraseña" : "Mínimo 8 caracteres";
       }
       if (forgotButton) forgotButton.hidden = registering || resetting || updating;
-      if (title) title.textContent = registering ? "Crea tu cuenta" : resetting ? "Recuperar contraseña" : updating ? "Define una nueva contraseña" : "Bienvenido a Manhattan Pro";
-      if (description) description.textContent = registering
-        ? "Completa tus datos para formar parte de nuestra comunidad."
-        : resetting
-          ? "Te enviaremos un enlace para restablecer tu contraseña."
-          : updating
-            ? "Introduce una nueva contraseña para recuperar el acceso."
-            : "Ingresa a tu cuenta para continuar.";
-      if (submitButton) submitButton.textContent = registering ? "Crear cuenta" : resetting ? "Enviar enlace" : updating ? "Actualizar contraseña" : "Iniciar sesión";
+
+      if (title) {
+        title.textContent = registering ? "Crea tu cuenta"
+          : resetting ? "Recuperar contraseña"
+          : updating ? "Define una nueva contraseña"
+          : "Acceso exclusivo Manhattan Pro";
+      }
+      if (description) {
+        description.textContent = registering
+          ? "Regístrate para acceder a todas las áreas y experiencias de Manhattan Pro."
+          : resetting
+            ? "Te enviaremos un enlace para restablecer tu contraseña."
+            : updating
+              ? "Introduce una nueva contraseña para recuperar el acceso."
+              : "Inicia sesión para continuar. El acceso a la plataforma está reservado para miembros.";
+      }
+      if (submitButton) {
+        submitButton.innerHTML = `${registering ? "Crear cuenta" : resetting ? "Enviar enlace" : updating ? "Actualizar contraseña" : "Iniciar sesión"} <span>↗</span>`;
+      }
       showMessage();
     }
 
     function openModal(nextMode = "login") {
-      if (!modal) {
-        console.error("Manhattan Pro: no se encontró #auth-modal");
-        return;
-      }
       setMode(nextMode);
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
@@ -77,126 +95,206 @@
     }
 
     function closeModal() {
-      if (!modal) return;
+      // La ventana solo se puede cerrar cuando existe una sesión válida.
+      if (!currentUser || !authReady) return;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("auth-lock-scroll");
-      form?.reset();
+      document.body.classList.remove("auth-lock-scroll", "auth-required");
+      form.reset();
       showMessage();
     }
 
     function updateAuthUI(user) {
-      const signedIn = Boolean(user);
+      currentUser = user || null;
+      const signedIn = Boolean(currentUser);
+      document.documentElement.classList.remove("mp-auth-pending");
+      document.body.classList.toggle("auth-required", !signedIn);
+      document.body.classList.toggle("auth-lock-scroll", !signedIn);
+
       if (loginButton) loginButton.hidden = signedIn;
       if (registerButton) registerButton.hidden = signedIn;
       if (logoutButton) logoutButton.hidden = !signedIn;
       if (userLabel) {
         userLabel.hidden = !signedIn;
-        userLabel.textContent = signedIn ? `Hola, ${user.user_metadata?.full_name || user.email}` : "";
+        userLabel.textContent = signedIn
+          ? `Hola, ${currentUser.user_metadata?.full_name || currentUser.email || "miembro"}`
+          : "";
+      }
+
+      if (signedIn) {
+        authReady = true;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("auth-required", "auth-lock-scroll");
+      } else {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("auth-required", "auth-lock-scroll");
       }
     }
 
-    // Los botones de acceso se enlazan aunque el CDN de Supabase no esté disponible.
+    // El acceso obligatorio se aplica antes de resolver la sesión: evita mostrar
+    // brevemente el contenido privado a visitantes sin autenticar.
+    authReady = false;
+    currentUser = null;
+    document.body.classList.add("auth-required", "auth-lock-scroll");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    closeControls.forEach(control => { control.hidden = true; });
+
     loginButton?.addEventListener("click", () => openModal("login"));
     registerButton?.addEventListener("click", () => openModal("register"));
-    $$("[data-close-auth]").forEach(el => el.addEventListener("click", closeModal));
+    closeControls.forEach(control => control.addEventListener("click", closeModal));
     modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.authMode)));
     forgotButton?.addEventListener("click", () => setMode("reset"));
+
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modal?.getAttribute("aria-hidden") === "false") closeModal();
+      if (event.key === "Escape" && !currentUser) {
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (event.key === "Escape" && modal.getAttribute("aria-hidden") === "false") {
+        closeModal();
+      }
     });
 
-    // Carga explícita de Supabase. Si falla, la ventana se abre y explica el problema.
     function getClient() {
-      if (supabaseClient) return supabaseClient;
+      if (client) return client;
       const sdk = window.supabase;
       if (!sdk?.createClient) {
-        throw new Error("No se pudo cargar Supabase. Revisa tu conexión a internet o bloqueadores y vuelve a intentarlo.");
+        throw new Error("No se pudo cargar Supabase. Comprueba tu conexión a internet y vuelve a intentarlo.");
       }
-      supabaseClient = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      return supabaseClient;
+      client = sdk.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      return client;
     }
 
-    form?.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (!emailInput || !passwordInput || !submitButton) {
-        showMessage("El formulario de acceso está incompleto. Recarga la página.", "error");
-        return;
+    logoutButton?.addEventListener("click", async () => {
+      try {
+        logoutButton.disabled = true;
+        const supabase = getClient();
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+        showMessage("Has cerrado tu sesión.", "success");
+        updateAuthUI(null);
+        setMode("login");
+      } catch (error) {
+        console.error("Manhattan Pro signOut:", error);
+        showMessage(error.message || "No se pudo cerrar la sesión.", "error");
+      } finally {
+        if (logoutButton) logoutButton.disabled = false;
       }
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!emailInput || !submitButton) return;
 
       const email = emailInput.value.trim();
-      const password = passwordInput.value;
+      const password = passwordInput?.value || "";
       const fullName = nameInput?.value.trim() || "";
-      const originalMode = mode;
+
       submitButton.disabled = true;
       submitButton.textContent = "Procesando...";
       showMessage("Conectando de forma segura...", "info");
 
       try {
-        const client = getClient();
+        const supabase = getClient();
+
         if (mode === "register") {
           if (fullName.length < 2) throw new Error("Escribe tu nombre completo.");
-          if (password.length < 6) throw new Error("La contraseña debe tener al menos 6 caracteres.");
-          const { data, error } = await client.auth.signUp({
-            email, password,
-            options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin }
+          if (password.length < 8) throw new Error("La contraseña debe tener al menos 8 caracteres.");
+          const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              data: { full_name: fullName },
+              emailRedirectTo: `${window.location.origin}${window.location.pathname}`
+            }
           });
           if (error) throw error;
-          if (data.session) {
-            showMessage("Tu cuenta fue creada y ya iniciaste sesión.", "success");
+
+          if (data.session && data.user) {
+            showMessage("¡Cuenta creada! Bienvenido a Manhattan Pro.", "success");
             updateAuthUI(data.user);
-            window.setTimeout(closeModal, 1200);
           } else {
-            showMessage("Cuenta creada. Revisa tu correo y confirma tu dirección para activar el acceso.", "success");
+            showMessage("Registro recibido. Revisa tu correo y confirma tu dirección para activar el acceso. La plataforma permanecerá bloqueada hasta confirmar e iniciar sesión.", "success");
           }
         } else if (mode === "login") {
-          const { data, error } = await client.auth.signInWithPassword({ email, password });
+          if (!password) throw new Error("Introduce tu contraseña.");
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
           if (error) throw error;
-          showMessage("¡Bienvenido! Has iniciado sesión correctamente.", "success");
+          if (!data.session || !data.user) throw new Error("No se pudo establecer una sesión. Inténtalo nuevamente.");
+          showMessage("¡Bienvenido a Manhattan Pro!", "success");
           updateAuthUI(data.user);
-          window.setTimeout(closeModal, 900);
         } else if (mode === "reset") {
-          const { error } = await client.auth.resetPasswordForEmail(email, {
+          const { error } = await supabase.auth.resetPasswordForEmail(email, {
             redirectTo: `${window.location.origin}${window.location.pathname}?reset-password=true`
           });
           if (error) throw error;
           showMessage("Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.", "success");
         } else if (mode === "update-password") {
-          if (password.length < 6) throw new Error("La nueva contraseña debe tener al menos 6 caracteres.");
-          const { error } = await client.auth.updateUser({ password });
+          if (password.length < 8) throw new Error("La nueva contraseña debe tener al menos 8 caracteres.");
+          const { error } = await supabase.auth.updateUser({ password });
           if (error) throw error;
-          showMessage("Contraseña actualizada correctamente.", "success");
-          window.setTimeout(() => { history.replaceState({}, "", location.pathname); setMode("login"); }, 1500);
+          showMessage("Contraseña actualizada. Ya puedes acceder a Manhattan Pro.", "success");
+          setMode("login");
         }
       } catch (error) {
         console.error("Manhattan Pro Auth:", error);
         showMessage(error?.message || "No se pudo completar la operación. Inténtalo nuevamente.", "error");
       } finally {
         submitButton.disabled = false;
-        if (mode === "register") submitButton.textContent = "Crear cuenta";
-        else if (mode === "reset") submitButton.textContent = "Enviar enlace";
-        else if (mode === "update-password") submitButton.textContent = "Actualizar contraseña";
-        else submitButton.textContent = "Iniciar sesión";
+        if (mode === "register") submitButton.innerHTML = 'Crear cuenta <span>↗</span>';
+        else if (mode === "reset") submitButton.innerHTML = 'Enviar enlace <span>↗</span>';
+        else if (mode === "update-password") submitButton.innerHTML = 'Actualizar contraseña <span>↗</span>';
+        else submitButton.innerHTML = 'Iniciar sesión <span>↗</span>';
       }
     });
 
-    // Detectar sesión al cargar.
+    // getSession es la comprobación correcta: una sesión ausente es un estado
+    // normal para visitantes nuevos, no un error que deba llenar la consola.
     try {
-      const client = getClient();
-      client.auth.getUser().then(({ data, error }) => {
-        if (error) console.warn("No se pudo consultar la sesión:", error.message);
-        updateAuthUI(data?.user || null);
-      }).catch(err => console.warn("Sesión:", err));
-      client.auth.onAuthStateChange((_event, session) => updateAuthUI(session?.user || null));
+      const supabase = getClient();
+
+      supabase.auth.onAuthStateChange((event, session) => {
+        updateAuthUI(session?.user || null);
+        if (event === "PASSWORD_RECOVERY") {
+          openModal("update-password");
+        }
+      });
+
+      supabase.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          console.error("Manhattan Pro: no se pudo verificar la sesión.", error.message);
+          updateAuthUI(null);
+          showMessage("No se pudo verificar tu sesión. Inicia sesión nuevamente.", "error");
+          return;
+        }
+        updateAuthUI(data?.session?.user || null);
+      }).catch(error => {
+        console.error("Manhattan Pro getSession:", error);
+        updateAuthUI(null);
+        showMessage("No se pudo verificar la sesión. Inicia sesión nuevamente.", "error");
+      });
     } catch (error) {
-      console.error(error);
-      // No bloquea la apertura de los formularios; el error se mostrará al enviar.
+      console.error("Manhattan Pro Supabase:", error);
+      updateAuthUI(null);
+      showMessage(error.message || "No se pudo inicializar el acceso. Recarga la página.", "error");
     }
 
-    if (new URLSearchParams(window.location.search).has("reset-password")) openModal("update-password");
-    if (modal) modal.setAttribute("aria-hidden", "true");
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("reset-password") || window.location.hash.includes("type=recovery")) {
+      setMode("update-password");
+      openModal("update-password");
+    } else {
+      setMode("login");
+    }
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAuth, { once: true });
-  else initAuth();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAuth, { once: true });
+  } else {
+    initAuth();
+  }
 })();

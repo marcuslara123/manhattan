@@ -1,0 +1,25 @@
+MANHATTAN PRO — ACCESO OBLIGATORIO
+
+CAMBIOS
+- Se requiere una sesión de Supabase para mostrar las páginas del sitio.
+- El acceso se exige en pagina.html, desarrollo_comercial.html, inversiones.html, marketing.html y eventos.html.
+- La ventana de acceso no se puede cerrar mientras no exista una sesión.
+- Se utiliza supabase.auth.getSession() para comprobar la sesión; una sesión ausente es un estado normal y no se registra como error.
+- Se mantiene el registro, inicio de sesión, recuperación de contraseña y cierre de sesión.
+- Se conserva la configuración Supabase que ya tenía el proyecto.
+- Se corrigió el nombre del CSS principal a css/diseño.css para que coincida con los enlaces HTML.
+
+INSTALACIÓN
+1. Descomprime este ZIP.
+2. Abre la carpeta Manhattan_Pro_Web_Profesional 2 en Visual Studio Code.
+3. Ejecuta pagina.html con Live Server.
+4. Prueba registro, confirmación de correo (si está activada en Supabase), inicio y cierre de sesión.
+5. Publica la carpeta completa conservando la estructura css/ y js/.
+
+IMPORTANTE SOBRE SEGURIDAD
+Este proyecto aplica un bloqueo de navegación en el frontend. Si se publica como archivos HTML estáticos, una persona técnica todavía podría solicitar directamente los archivos fuente o recursos por URL. Para que el contenido y los datos sean realmente privados, hay que proteger también los datos con políticas RLS en Supabase y, si las páginas contienen información confidencial, servirlas detrás de autenticación en el servidor o middleware del hosting. No se puede garantizar seguridad de servidor solo con JavaScript en el navegador.
+
+PRUEBAS REALIZADAS
+- Sintaxis JavaScript validada con Node.js.
+- Comprobación de presencia del modal, SDK y script de autenticación en las cinco páginas.
+- La autenticación real debe probarse en el navegador contra el proyecto Supabase del propietario.

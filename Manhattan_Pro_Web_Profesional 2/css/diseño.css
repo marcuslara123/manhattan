@@ -39,3 +39,27 @@
 body.auth-lock-scroll{overflow:hidden}
 @media(max-width:700px){.site-header nav .auth-nav-button{width:100%;text-align:center}.site-header nav .auth-user-label{max-width:100%;text-align:center}.auth-panel{padding:34px 25px}}
 
+
+
+/* ACCESO OBLIGATORIO MANHATTAN PRO */
+html.mp-auth-pending body > *:not(#auth-modal),
+body.auth-required > *:not(#auth-modal) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.mp-auth-pending #auth-modal,
+body.auth-required #auth-modal {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html.mp-auth-pending #auth-modal .auth-close,
+body.auth-required #auth-modal .auth-close,
+html.mp-auth-pending #auth-modal [data-close-auth],
+body.auth-required #auth-modal [data-close-auth] {
+  display: none !important;
+}
+html.mp-auth-pending,
+body.auth-required {
+  background: #101010;
+}
