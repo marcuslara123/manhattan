@@ -1,0 +1,21 @@
+# Manhattan Pro — Experiencia interactiva
+
+Se agregó **Radar de Oportunidades / Activa tu modo PRO**, una experiencia interactiva disponible en la página principal y en las secciones de Desarrollo Comercial, Inversiones y Eventos.
+
+## Cómo funciona
+1. El visitante pulsa el botón flotante “Activa tu modo PRO”.
+2. Responde tres preguntas sobre su objetivo, etapa y prioridad.
+3. Recibe una ruta recomendada hacia el área correspondiente.
+4. Puede visitar esa sección o enviar sus respuestas por correo a Manhattan Pro.
+
+## Archivos agregados
+- `css/experiencia.css`
+- `js/experiencia.js`
+
+Los cuatro HTML principales ya incluyen ambos archivos. No requiere instalar paquetes ni modificar Supabase. La sección `marketing.html` del ZIP original estaba vacía, por lo que no se modificó.
+
+## Cómo probar
+Abre `pagina.html` mediante tu servidor local o despliegue web (por ejemplo, Live Server). Prueba el botón flotante en escritorio y móvil, completa las tres preguntas y verifica los enlaces de resultado.
+
+## Publicación
+Sube la carpeta completa manteniendo la estructura de carpetas y archivos. No subas solamente los HTML: también deben publicarse `css/experiencia.css` y `js/experiencia.js`.
