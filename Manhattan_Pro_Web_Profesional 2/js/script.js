@@ -1,86 +1,90 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-/* =====================================================
-   MANHATTAN PRO SPA — AUTENTICACIÓN SUPABASE
-   La clave publishable puede utilizarse en el navegador.
-   Nunca coloques aquí una clave secret o service_role.
-===================================================== */
-
+// Configuración pública del proyecto Supabase Manhattan Pro.
+// Esta es la clave publishable para el navegador. Nunca uses service_role/secret aquí.
 const SUPABASE_URL = "https://dzhkmircaybmeomcvvsu.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hYxmnntI35X_4MyOtCxdLw_WflrDxoh";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hYxmnntI35_X_4MyOtCxdLw_WflrDxoh";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const $ = (id) => document.getElementById(id);
 
-const modal = $("auth-modal");
-const form = $("auth-form");
-const title = $("auth-title");
-const description = $("auth-description");
-const submit = $("auth-submit");
-const message = $("auth-message");
-const nameField = $("auth-name-field");
-const nameInput = $("auth-name");
-const emailInput = $("auth-email");
-const passwordField = $("auth-password-field");
-const passwordInput = $("auth-password");
-const forgotButton = $("auth-forgot");
-const loginButton = $("open-login");
-const registerButton = $("open-register");
-const logoutButton = $("sign-out");
-const userLabel = $("auth-user-label");
-const tabs = document.querySelector(".auth-tabs");
+// Menú de navegación y año del footer
+const nav = document.querySelector("#nav");
+const menuToggle = document.querySelector(".menu-toggle");
+menuToggle?.addEventListener("click", () => {
+  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!expanded));
+  nav?.classList.toggle("active", !expanded);
+});
+nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("active");
+  menuToggle?.setAttribute("aria-expanded", "false");
+}));
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+// Elementos de autenticación: deben coincidir con los ID del HTML.
+const modal = document.querySelector("#auth-modal");
+const form = document.querySelector("#auth-form");
+const title = document.querySelector("#auth-title");
+const description = document.querySelector("#auth-description");
+const nameField = document.querySelector("#auth-name-field");
+const nameInput = document.querySelector("#auth-name");
+const emailInput = document.querySelector("#auth-email");
+const passwordInput = document.querySelector("#auth-password");
+const passwordField = document.querySelector("#auth-password-field");
+const submitButton = document.querySelector("#auth-submit");
+const forgotButton = document.querySelector("#auth-forgot");
+const message = document.querySelector("#auth-message");
+const modeButtons = document.querySelectorAll("[data-auth-mode]");
+const loginButton = document.querySelector("#open-login");
+const registerButton = document.querySelector("#open-register");
+const logoutButton = document.querySelector("#sign-out");
+const userLabel = document.querySelector("#auth-user-label");
 
 let mode = "login";
 
-function showMessage(text, type = "error") {
+function showMessage(text = "", type = "info") {
   if (!message) return;
   message.textContent = text;
   message.dataset.type = type;
 }
 
-function clearMessage() {
-  if (!message) return;
-  message.textContent = "";
-  delete message.dataset.type;
-}
-
 function setMode(nextMode) {
   mode = nextMode;
-  clearMessage();
+  const registering = mode === "register";
+  const resetting = mode === "reset";
+  const changingPassword = mode === "update-password";
 
-  if (nameField) {
-    nameField.hidden = mode !== "register";
-    if (nameInput) nameInput.required = mode === "register";
-  }
-
-  if (passwordField) {
-    passwordField.hidden = mode === "reset";
-    if (passwordInput) {
-      passwordInput.required = mode !== "reset";
-      passwordInput.autocomplete = mode === "update-password" ? "new-password" : "current-password";
-    }
-  }
-
-  if (forgotButton) forgotButton.hidden = mode !== "login";
-  if (tabs) tabs.hidden = mode === "reset" || mode === "update-password";
-
-  document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+  modeButtons.forEach(button => {
     button.classList.toggle("is-active", button.dataset.authMode === mode);
   });
-
-  const copy = {
-    login: ["Iniciar sesión", "Ingresa a tu cuenta de Manhattan Pro."],
-    register: ["Crear cuenta", "Regístrate para acceder a Manhattan Pro."],
-    reset: ["Recuperar contraseña", "Te enviaremos un enlace para restablecer tu contraseña."],
-    "update-password": ["Nueva contraseña", "Introduce y guarda tu nueva contraseña."]
-  }[mode];
-
-  if (title) title.textContent = copy[0];
-  if (description) description.textContent = copy[1];
-  if (submit) {
-    submit.disabled = false;
-    submit.innerHTML = `${({ login: "Iniciar sesión", register: "Crear cuenta", reset: "Enviar enlace", "update-password": "Guardar contraseña" })[mode]} <span>↗</span>`;
+  if (nameField) nameField.hidden = !registering;
+  if (nameInput) nameInput.required = registering;
+  if (passwordField) passwordField.hidden = resetting;
+  if (passwordInput) {
+    passwordInput.required = !resetting;
+    passwordInput.autocomplete = changingPassword ? "new-password" : "current-password";
+    passwordInput.placeholder = changingPassword ? "Nueva contraseña" : "Tu contraseña";
   }
+  if (forgotButton) forgotButton.hidden = registering || resetting || changingPassword;
+  if (title) title.textContent = registering ? "Crea tu cuenta" : resetting ? "Recuperar contraseña" : changingPassword ? "Define una nueva contraseña" : "Bienvenido a Manhattan Pro";
+  if (description) description.textContent = registering
+    ? "Completa tus datos para formar parte de nuestra comunidad."
+    : resetting
+      ? "Te enviaremos un enlace para restablecer tu contraseña."
+      : changingPassword
+        ? "Introduce una nueva contraseña para recuperar el acceso."
+        : "Ingresa a tu cuenta para continuar.";
+  if (submitButton) submitButton.textContent = registering ? "Crear cuenta" : resetting ? "Enviar enlace" : changingPassword ? "Actualizar contraseña" : "Iniciar sesión";
+
+  // En el HTML entregado hay dos botones de cambio de modo dentro de auth-switch.
+  document.querySelectorAll('.auth-switch [data-auth-mode="register"]').forEach(button => {
+    button.hidden = registering;
+  });
+  document.querySelectorAll('.auth-switch [data-auth-mode="login"]').forEach(button => {
+    button.hidden = !registering;
+  });
+  showMessage();
 }
 
 function openModal(nextMode = "login") {
@@ -89,8 +93,7 @@ function openModal(nextMode = "login") {
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("auth-lock-scroll");
-  if (nextMode !== "update-password") emailInput?.focus();
-  else passwordInput?.focus();
+  window.setTimeout(() => (nextMode === "register" ? nameInput : emailInput)?.focus(), 50);
 }
 
 function closeModal() {
@@ -99,156 +102,134 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("auth-lock-scroll");
   form?.reset();
-  clearMessage();
+  showMessage();
 }
 
-function setBusy(isBusy, text) {
-  if (!submit) return;
-  submit.disabled = isBusy;
-  if (isBusy) submit.textContent = text;
-  else setMode(mode);
-}
-
-async function handleRegister() {
-  const fullName = nameInput?.value.trim();
-  const email = emailInput?.value.trim();
-  const password = passwordInput?.value || "";
-  if (!fullName || !email || !password) return showMessage("Completa todos los campos.");
-  if (password.length < 8) return showMessage("La contraseña debe tener al menos 8 caracteres.");
-
-  setBusy(true, "Creando cuenta...");
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: fullName },
-      emailRedirectTo: window.location.origin + window.location.pathname
-    }
-  });
-  setBusy(false);
-  if (error) return showMessage(error.message);
-
-  if (data.session) {
-    showMessage("¡Cuenta creada! Ya puedes comenzar.", "success");
-    window.setTimeout(closeModal, 1300);
-  } else {
-    showMessage("Registro recibido. Revisa tu correo y confirma la cuenta para iniciar sesión.", "success");
+function checkElements() {
+  const missing = [];
+  if (!modal) missing.push("#auth-modal");
+  if (!form) missing.push("#auth-form");
+  if (!emailInput) missing.push("#auth-email");
+  if (!passwordInput) missing.push("#auth-password");
+  if (!submitButton) missing.push("#auth-submit");
+  if (missing.length) {
+    console.error("Manhattan Pro Auth: faltan elementos en el HTML:", missing.join(", "));
+    return false;
   }
+  return true;
 }
-
-async function handleLogin() {
-  const email = emailInput?.value.trim();
-  const password = passwordInput?.value || "";
-  if (!email || !password) return showMessage("Introduce tu correo y contraseña.");
-
-  setBusy(true, "Ingresando...");
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  setBusy(false);
-  if (error) return showMessage(error.message);
-  showMessage("¡Bienvenido a Manhattan Pro!", "success");
-  window.setTimeout(closeModal, 900);
-}
-
-async function handlePasswordReset() {
-  const email = emailInput?.value.trim();
-  if (!email) return showMessage("Escribe tu correo electrónico.");
-
-  setBusy(true, "Enviando enlace...");
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
-  });
-  setBusy(false);
-  if (error) return showMessage(error.message);
-  showMessage("Te enviamos un enlace. Revisa tu correo electrónico.", "success");
-}
-
-async function handleUpdatePassword() {
-  const password = passwordInput?.value || "";
-  if (password.length < 8) return showMessage("La contraseña debe tener al menos 8 caracteres.");
-
-  setBusy(true, "Guardando contraseña...");
-  const { error } = await supabase.auth.updateUser({ password });
-  setBusy(false);
-  if (error) return showMessage(error.message);
-  showMessage("Contraseña actualizada correctamente.", "success");
-  window.setTimeout(closeModal, 1400);
-}
-
-form?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  clearMessage();
-  try {
-    if (mode === "register") await handleRegister();
-    else if (mode === "reset") await handlePasswordReset();
-    else if (mode === "update-password") await handleUpdatePassword();
-    else await handleLogin();
-  } catch (error) {
-    setBusy(false);
-    showMessage(error?.message || "Ocurrió un error inesperado.");
-    console.error("Error de autenticación:", error);
-  }
-});
 
 loginButton?.addEventListener("click", () => openModal("login"));
 registerButton?.addEventListener("click", () => openModal("register"));
-forgotButton?.addEventListener("click", () => setMode("reset"));
-
-document.querySelectorAll("[data-auth-mode]").forEach((button) => {
-  button.addEventListener("click", () => setMode(button.dataset.authMode));
-});
-
-document.querySelectorAll("[data-close-auth]").forEach((element) => {
-  element.addEventListener("click", closeModal);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && modal?.classList.contains("is-open")) closeModal();
-});
-
 logoutButton?.addEventListener("click", async () => {
+  logoutButton.disabled = true;
   const { error } = await supabase.auth.signOut();
-  if (error) alert("No se pudo cerrar la sesión: " + error.message);
+  logoutButton.disabled = false;
+  if (error) showMessage(error.message, "error");
+});
+document.querySelectorAll("[data-close-auth]").forEach(element => element.addEventListener("click", closeModal));
+modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.authMode)));
+forgotButton?.addEventListener("click", () => setMode("reset"));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal?.getAttribute("aria-hidden") === "false") closeModal();
 });
 
-function updateUserInterface(user) {
-  if (loginButton) loginButton.hidden = Boolean(user);
-  if (registerButton) registerButton.hidden = Boolean(user);
-  if (logoutButton) logoutButton.hidden = !user;
+form?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!checkElements()) return;
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  const fullName = nameInput?.value.trim() ?? "";
+  submitButton.disabled = true;
+  submitButton.textContent = "Procesando...";
+  showMessage("", "info");
+
+  try {
+    if (mode === "register") {
+      if (fullName.length < 2) throw new Error("Escribe tu nombre completo.");
+      if (password.length < 6) throw new Error("La contraseña debe tener al menos 6 caracteres.");
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: window.location.origin
+        }
+      });
+      if (error) throw error;
+      if (data.session) {
+        showMessage("Tu cuenta fue creada y ya iniciaste sesión.", "success");
+        await refreshAuthUI(data.user);
+        window.setTimeout(closeModal, 1200);
+      } else {
+        showMessage("Cuenta creada. Revisa tu correo y confirma tu dirección para activar el acceso.", "success");
+      }
+    } else if (mode === "login") {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showMessage("¡Bienvenido! Has iniciado sesión correctamente.", "success");
+      await refreshAuthUI(data.user);
+      window.setTimeout(closeModal, 800);
+    } else if (mode === "reset") {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}${window.location.pathname}?reset-password=true`
+      });
+      if (error) throw error;
+      showMessage("Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.", "success");
+    } else if (mode === "update-password") {
+      if (password.length < 6) throw new Error("La nueva contraseña debe tener al menos 6 caracteres.");
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      showMessage("Contraseña actualizada correctamente.", "success");
+      window.setTimeout(() => {
+        history.replaceState({}, "", location.pathname);
+        setMode("login");
+      }, 1500);
+    }
+  } catch (error) {
+    console.error("Error de autenticación Manhattan Pro:", error);
+    showMessage(error.message || "No se pudo completar la operación. Inténtalo nuevamente.", "error");
+  } finally {
+    submitButton.disabled = false;
+    // No llamar setMode aquí: borraría el mensaje de éxito o el error recién mostrado.
+    if (mode === "register") submitButton.textContent = "Crear cuenta";
+    else if (mode === "reset") submitButton.textContent = "Enviar enlace";
+    else if (mode === "update-password") submitButton.textContent = "Actualizar contraseña";
+    else submitButton.textContent = "Iniciar sesión";
+  }
+});
+
+async function refreshAuthUI(user = undefined) {
+  let currentUser = user;
+  if (currentUser === undefined) {
+    const { data, error } = await supabase.auth.getUser();
+    if (error) console.warn("No se pudo consultar la sesión:", error.message);
+    currentUser = data?.user ?? null;
+  }
+  const signedIn = Boolean(currentUser);
+  if (loginButton) loginButton.hidden = signedIn;
+  if (registerButton) registerButton.hidden = signedIn;
+  if (logoutButton) logoutButton.hidden = !signedIn;
   if (userLabel) {
-    userLabel.hidden = !user;
-    userLabel.textContent = user ? (user.user_metadata?.full_name || user.email) : "";
+    userLabel.hidden = !signedIn;
+    userLabel.textContent = signedIn
+      ? `Hola, ${currentUser.user_metadata?.full_name || currentUser.email}`
+      : "";
   }
 }
 
-async function initializeSession() {
-  const { data, error } = await supabase.auth.getSession();
-  if (error) console.error("No se pudo recuperar la sesión:", error.message);
-  updateUserInterface(data?.session?.user || null);
+supabase.auth.onAuthStateChange((_event, session) => {
+  // El usuario de la sesión ya está disponible; no se vuelve a solicitar getUser aquí.
+  refreshAuthUI(session?.user ?? null);
+});
+
+if (checkElements()) {
+  setMode("login");
+  refreshAuthUI();
 }
 
-initializeSession();
-supabase.auth.onAuthStateChange((event, session) => {
-  updateUserInterface(session?.user || null);
-  if (event === "PASSWORD_RECOVERY") openModal("update-password");
-});
-
-/* Menú móvil: el CSS de tu sitio utiliza la clase .open. */
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = $("nav");
-menuToggle?.addEventListener("click", () => {
-  const isOpen = nav?.classList.toggle("open") || false;
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-});
-nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Abrir menú");
-  });
-});
-
-const year = $("year");
-if (year) year.textContent = new Date().getFullYear();
-
-console.info("Manhattan Pro SPA: sitio y autenticación inicializados.");
+// Activar el formulario para definir una nueva contraseña al volver desde el email.
+if (new URLSearchParams(window.location.search).has("reset-password")) {
+  openModal("update-password");
+}
