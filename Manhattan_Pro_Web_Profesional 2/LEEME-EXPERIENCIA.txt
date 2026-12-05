@@ -19,3 +19,7 @@ Abre `pagina.html` mediante tu servidor local o despliegue web (por ejemplo, Liv
 
 ## Publicación
 Sube la carpeta completa manteniendo la estructura de carpetas y archivos. No subas solamente los HTML: también deben publicarse `css/experiencia.css` y `js/experiencia.js`.
+
+
+## Corrección de registro e inicio de sesión
+Se corrigió la carga de Supabase para utilizar el SDK de navegador antes del script de autenticación. Los botones ahora abren el formulario incluso si el CDN no está disponible; al enviar, el formulario muestra un mensaje claro si no puede conectarse. Se conservó la URL y la clave pública publishable que ya estaban en el proyecto original. No se modificó la clave ni se requiere una nueva cuenta.
