@@ -1,619 +1,408 @@
 <!DOCTYPE html>
+
 <html lang="es">
-
 <head>
-  <script>document.documentElement.classList.add("mp-auth-pending");</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="Manhattan Pro SPA: soluciones de desarrollo comercial, estrategias de crecimiento, alianzas estratégicas y expansión de negocios.">
-
-  <meta name="theme-color" content="#101010">
-
-  <title>Desarrollo Comercial | Manhattan Pro SPA</title>
-
-  <!-- TIPOGRAFÍAS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<script>document.documentElement.classList.add("mp-auth-pending");</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Manhattan Pro SPA: soluciones de desarrollo comercial, estrategias de crecimiento, alianzas estratégicas y expansión de negocios." name="description"/>
+<meta content="#101010" name="theme-color"/>
+<title>Desarrollo Comercial | Manhattan Pro SPA</title>
+<!-- TIPOGRAFÍAS -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <!-- FAVICON -->
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/favicon.png">
-
-  <!-- CSS PRINCIPAL -->
-  <link rel="stylesheet" href="css/diseño.css">
-
-  <!-- CSS EXCLUSIVO DE DESARROLLO COMERCIAL -->
-  <link rel="stylesheet" href="css/desarrollo-comercial.css">
-  <link rel="stylesheet" href="css/experiencia.css">
+<link href="img/favicon.png" rel="icon" type="image/png"/>
+<link href="img/favicon.png" rel="apple-touch-icon"/>
+<!-- CSS PRINCIPAL -->
+<link href="css/diseño.css" rel="stylesheet"/>
+<!-- CSS EXCLUSIVO DE DESARROLLO COMERCIAL -->
+<link href="css/desarrollo-comercial.css" rel="stylesheet"/>
+<link href="css/experiencia.css" rel="stylesheet"/>
 </head>
-
 <body>
-
 <!-- =====================================
      HEADER
 ===================================== -->
-
 <header class="site-header">
-
-  <a class="brand" href="pagina.html#inicio" aria-label="Manhattan Pro inicio">
-
-    <span class="brand-mark">M</span>
-
-    <span>
+<a aria-label="Manhattan Pro inicio" class="brand" href="pagina.html#inicio">
+<span class="brand-mark">M</span>
+<span>
       MANHATTAN <b>PRO</b>
-      <small>INVERSIONES · DESARROLLO · PRODUCCIÓN</small>
-    </span>
-
-  </a>
-
-  <button
-    class="menu-toggle"
-    aria-expanded="false"
-    aria-controls="nav"
-    aria-label="Abrir menú">
+<small>INVERSIONES · DESARROLLO · PRODUCCIÓN</small>
+</span>
+</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle">
     ☰
   </button>
-
-  <nav id="nav" aria-label="Navegación principal">
-
-    <a href="pagina.html#nosotros">Nosotros</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#metodologia">Metodología</a>
-    <a href="#contacto">Contacto</a>
-
-    <a class="nav-cta" href="#contacto">
+<nav aria-label="Navegación principal" id="nav">
+<a href="pagina.html#nosotros">Nosotros</a>
+<a href="#servicios">Servicios</a>
+<a href="#metodologia">Metodología</a>
+<a href="#contacto">Contacto</a>
+<a class="nav-cta" href="#contacto">
       Hablemos <span>↗</span>
-    </a>
-
-    <div class="auth-nav">
-      <span id="auth-user-label" class="auth-user-label" aria-live="polite"></span>
-      <button type="button" id="open-login" class="auth-nav-button">Iniciar sesión</button>
-      <button type="button" id="open-register" class="auth-nav-button auth-nav-primary">Crear cuenta</button>
-      <button type="button" id="sign-out" class="auth-nav-button" hidden>Cerrar sesión</button>
-    </div>
-
-  </nav>
-
+</a>
+<div class="auth-nav">
+<span aria-live="polite" class="auth-user-label" id="auth-user-label"></span>
+<button class="auth-nav-button" id="open-login" type="button">Iniciar sesión</button>
+<button class="auth-nav-button auth-nav-primary" id="open-register" type="button">Crear cuenta</button>
+<button class="auth-nav-button" hidden="" id="sign-out" type="button">Cerrar sesión</button>
+</div>
+</nav>
 </header>
-
-
 <main>
-
-  <!-- =====================================
+<!-- =====================================
        BANNER PRINCIPAL
   ===================================== -->
-
-  <section class="hero dc-hero" id="inicio">
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-      <p class="eyebrow">
-        <span></span> ESTRATEGIA · NEGOCIOS · CRECIMIENTO
+<section class="hero dc-hero" id="inicio">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<p class="eyebrow">
+<span></span> ESTRATEGIA · NEGOCIOS · CRECIMIENTO
       </p>
-
-      <h1>
-        Impulsamos negocios.<br>
-        <em>Conectamos oportunidades.</em>
-      </h1>
-
-      <p class="hero-copy">
+<h1>
+        Impulsamos negocios.<br/>
+<em>Conectamos oportunidades.</em>
+</h1>
+<p class="hero-copy">
         Desarrollamos estrategias comerciales, generamos conexiones de valor y acompañamos iniciativas empresariales que buscan crecer, posicionarse y alcanzar nuevos mercados.
       </p>
-
-      <div class="hero-actions">
-
-        <a class="button button-gold" href="#servicios">
+<div class="hero-actions">
+<a class="button button-gold" href="#servicios">
           Descubre nuestros servicios <span>↗</span>
-        </a>
-
-        <a class="button button-ghost" href="#nosotros">
+</a>
+<a class="button button-ghost" href="#nosotros">
           Conoce nuestra visión
         </a>
-
-      </div>
-
-    </div>
-
-    <div class="hero-foot">
-      <span>MANHATTAN PRO SPA</span>
-      <span>DESARROLLO COMERCIAL</span>
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+</div>
+</div>
+<div class="hero-foot">
+<span>MANHATTAN PRO SPA</span>
+<span>DESARROLLO COMERCIAL</span>
+</div>
+</section>
+<!-- =====================================
        PRESENTACIÓN
   ===================================== -->
-
-  <section class="section dc-intro" id="nosotros">
-
-    <div class="section-label">
+<section class="section dc-intro" id="nosotros">
+<div class="section-label">
       01 / DESARROLLO COMERCIAL
     </div>
-
-    <div class="dc-intro-grid">
-
-      <div>
-
-        <h2>
+<div class="dc-intro-grid">
+<div>
+<h2>
           Transformamos relaciones
           en <span>oportunidades de negocio.</span>
-        </h2>
-
-      </div>
-
-      <div class="dc-intro-text">
-
-        <p>
+</h2>
+</div>
+<div class="dc-intro-text">
+<p>
           En Manhattan Pro SPA entendemos el desarrollo comercial como un proceso estratégico que permite identificar oportunidades, fortalecer relaciones empresariales y construir nuevas posibilidades de crecimiento.
         </p>
-
-        <p>
+<p>
           Trabajamos desde una perspectiva integral, conectando empresas, profesionales, clientes y organizaciones para impulsar iniciativas comerciales con objetivos claros y visión de futuro.
         </p>
-
-        <a href="#contacto" class="text-link">
+<a class="text-link" href="#contacto">
           Conversemos sobre tu proyecto <span>↗</span>
-        </a>
+</a>
+</div>
+</div>
+</section>
+<!-- EXPERIENCIA AUDIOVISUAL / DESARROLLO COMERCIAL -->
 
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+<!-- =====================================
        PROPUESTA DE VALOR
   ===================================== -->
-
-  <section class="dc-value section">
-
-    <div class="section-label">
+<section class="dc-value section">
+<div class="section-label">
       02 / NUESTRA PROPUESTA DE VALOR
     </div>
-
-    <div class="dc-value-heading">
-
-      <h2>
-        
-        <span>Una estrategia comercial con visión integral.</span>
-      </h2>
-
-      <p>
+<div class="dc-value-heading">
+<h2>
+<span>Una estrategia comercial con visión integral.</span>
+</h2>
+<p>
         No se trata solamente de generar contactos. Se trata de construir relaciones, detectar posibilidades y desarrollar acciones que contribuyan al crecimiento de cada proyecto.
       </p>
-
-    </div>
-
-    <div class="dc-value-grid">
-
-      <article class="dc-value-card">
-
-        <span class="dc-number">01</span>
-
-        <h3>Visión estratégica</h3>
-
-        <p>
+</div>
+<div class="dc-value-grid">
+<article class="dc-value-card">
+<span class="dc-number">01</span>
+<h3>Visión estratégica</h3>
+<p>
           Comprendemos los objetivos de cada iniciativa para identificar oportunidades y orientar las acciones comerciales.
         </p>
-
-      </article>
-
-      <article class="dc-value-card">
-
-        <span class="dc-number">02</span>
-
-        <h3>Conexiones de valor</h3>
-
-        <p>
+</article>
+<article class="dc-value-card">
+<span class="dc-number">02</span>
+<h3>Conexiones de valor</h3>
+<p>
           Facilitamos vínculos entre empresas, clientes y colaboradores para promover relaciones comerciales.
         </p>
-
-      </article>
-
-      <article class="dc-value-card">
-
-        <span class="dc-number">03</span>
-
-        <h3>Desarrollo de negocios</h3>
-
-        <p>
+</article>
+<article class="dc-value-card">
+<span class="dc-number">03</span>
+<h3>Desarrollo de negocios</h3>
+<p>
           Impulsamos nuevas iniciativas comerciales mediante planificación, coordinación y visión de crecimiento.
         </p>
-
-      </article>
-
-      <article class="dc-value-card">
-
-        <span class="dc-number">04</span>
-
-        <h3>Proyección y crecimiento</h3>
-
-        <p>
+</article>
+<article class="dc-value-card">
+<span class="dc-number">04</span>
+<h3>Proyección y crecimiento</h3>
+<p>
           Exploramos nuevas oportunidades de mercado y alternativas para fortalecer el posicionamiento empresarial.
         </p>
-
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+</article>
+</div>
+</section>
+<!-- =====================================
        SERVICIOS
   ===================================== -->
-
-  <section class="dc-services section" id="servicios">
-
-    <div class="section-label">
+<section class="dc-services section" id="servicios">
+<div class="section-label">
       03 / QUÉ HACEMOS
     </div>
-
-    <div class="section-heading">
-
-      <h2>
-        
-        <span>Soluciones para hacer crecer tu negocio.</span>
-      </h2>
-
-      <p>
+<div class="section-heading">
+<h2>
+<span>Soluciones para hacer crecer tu negocio.</span>
+</h2>
+<p>
         Desarrollamos distintas líneas de trabajo orientadas a fortalecer la actividad comercial y generar nuevas oportunidades empresariales.
       </p>
-
-    </div>
-
-    <div class="dc-service-grid">
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>01</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Gestión comercial</h3>
-
-        <p>
+</div>
+<div class="dc-service-grid">
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>01</span>
+<span>↗</span>
+</div>
+<h3>Gestión comercial</h3>
+<p>
           Apoyo en la organización y desarrollo de iniciativas comerciales, identificación de oportunidades y coordinación de acciones orientadas a objetivos de negocio.
         </p>
-
-      </article>
-
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>02</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Alianzas estratégicas</h3>
-
-        <p>
+</article>
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>02</span>
+<span>↗</span>
+</div>
+<h3>Alianzas estratégicas</h3>
+<p>
           Identificación de potenciales colaboradores y generación de vínculos que permitan desarrollar proyectos y fortalecer relaciones empresariales.
         </p>
-
-      </article>
-
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>03</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Expansión de negocios</h3>
-
-        <p>
+</article>
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>03</span>
+<span>↗</span>
+</div>
+<h3>Expansión de negocios</h3>
+<p>
           Exploración de nuevos mercados, segmentos de clientes y oportunidades de crecimiento para empresas e iniciativas comerciales.
         </p>
-
-      </article>
-
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>04</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Desarrollo de oportunidades</h3>
-
-        <p>
+</article>
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>04</span>
+<span>↗</span>
+</div>
+<h3>Desarrollo de oportunidades</h3>
+<p>
           Evaluación y coordinación de propuestas comerciales, proyectos y posibilidades de colaboración entre distintas organizaciones.
         </p>
-
-      </article>
-
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>05</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Posicionamiento comercial</h3>
-
-        <p>
+</article>
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>05</span>
+<span>↗</span>
+</div>
+<h3>Posicionamiento comercial</h3>
+<p>
           Orientación estratégica para fortalecer la propuesta de valor, la presencia comercial y la comunicación de los negocios.
         </p>
-
-      </article>
-
-
-      <article class="dc-service-card">
-
-        <div class="dc-service-top">
-          <span>06</span>
-          <span>↗</span>
-        </div>
-
-        <h3>Vinculación empresarial</h3>
-
-        <p>
+</article>
+<article class="dc-service-card">
+<div class="dc-service-top">
+<span>06</span>
+<span>↗</span>
+</div>
+<h3>Vinculación empresarial</h3>
+<p>
           Conectamos iniciativas y actores del entorno empresarial para explorar nuevas relaciones y oportunidades de desarrollo.
         </p>
-
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+</article>
+</div>
+</section>
+<!-- =====================================
        METODOLOGÍA
   ===================================== -->
-
-  <section class="dc-methodology section" id="metodologia">
-
-    <div class="section-label">
+<section class="dc-methodology section" id="metodologia">
+<div class="section-label">
       04 / NUESTRA METODOLOGÍA
     </div>
-
-    <div class="dc-method-heading">
-
-      <h2>
-        
-        <span>De la idea a la oportunidad.</span>
-      </h2>
-
-      <p>
+<div class="dc-method-heading">
+<h2>
+<span>De la idea a la oportunidad.</span>
+</h2>
+<p>
         Abordamos cada iniciativa mediante un proceso de trabajo organizado, que permite comprender las necesidades y definir acciones acordes a cada proyecto.
       </p>
-
-    </div>
-
-    <div class="dc-steps">
-
-      <article class="dc-step">
-
-        <span>01</span>
-
-        <div>
-          <h3>Comprender</h3>
-          <p>
+</div>
+<div class="dc-steps">
+<article class="dc-step">
+<span>01</span>
+<div>
+<h3>Comprender</h3>
+<p>
             Conocemos el negocio, sus objetivos, necesidades y oportunidades.
           </p>
-        </div>
-
-      </article>
-
-
-      <article class="dc-step">
-
-        <span>02</span>
-
-        <div>
-          <h3>Identificar</h3>
-          <p>
+</div>
+</article>
+<article class="dc-step">
+<span>02</span>
+<div>
+<h3>Identificar</h3>
+<p>
             Analizamos posibilidades de colaboración, desarrollo y crecimiento comercial.
           </p>
-        </div>
-
-      </article>
-
-
-      <article class="dc-step">
-
-        <span>03</span>
-
-        <div>
-          <h3>Planificar</h3>
-          <p>
+</div>
+</article>
+<article class="dc-step">
+<span>03</span>
+<div>
+<h3>Planificar</h3>
+<p>
             Definimos líneas de acción y coordinamos las iniciativas necesarias para avanzar.
           </p>
-        </div>
-
-      </article>
-
-
-      <article class="dc-step">
-
-        <span>04</span>
-
-        <div>
-          <h3>Desarrollar</h3>
-          <p>
+</div>
+</article>
+<article class="dc-step">
+<span>04</span>
+<div>
+<h3>Desarrollar</h3>
+<p>
             Impulsamos las acciones acordadas y revisamos las oportunidades de evolución del proyecto.
           </p>
-        </div>
-
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+</div>
+</article>
+</div>
+</section><section aria-labelledby="gear-title" class="gear-showcase section gear-layout-production"><div class="section-label">PRODUCCIÓN / RECURSOS PARA MARCAS</div><div class="gear-heading"><div><h2 id="gear-title">Una idea bien contada <span>abre nuevas oportunidades.</span></h2><p>Producción de imagen, iluminación y trabajo en equipo para comunicar propuestas comerciales con mayor fuerza.</p></div><span class="gear-index">MANHATTAN PRO · PRODUCCIÓN</span></div><div class="gear-grid"><figure class="gear-card gear-card-large"><img alt="Cámara fotográfica profesional en primer plano" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1536702567485-2c5f40fec9c7?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/><figcaption><span>01</span><strong>Equipo profesional</strong></figcaption></figure><figure class="gear-card"><img alt="Trípode de cámara preparado para una producción audiovisual" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1637580680065-501c2e985c9b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"/><figcaption><span>02</span><strong>Producción / Marketing</strong></figcaption></figure><figure class="gear-card"><img alt="Foco de iluminación profesional para estudio audiovisual" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1666363418419-6a01151ccb1c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"/><figcaption><span>03</span><strong>Producto terminado </strong></figcaption></figure></div></section>
+<!-- =====================================
        BANNER FILOSOFÍA
   ===================================== -->
-
-  <section class="statement section dc-statement">
-
-    <div class="statement-bg"></div>
-
-    <div class="statement-content">
-
-      <div class="section-label">
+<section class="statement section dc-statement">
+<div class="statement-bg"></div>
+<div class="statement-content">
+<div class="section-label">
         05 / NUESTRA FILOSOFÍA
       </div>
-
-      <h2>
-        Los negocios crecen<br>
-        cuando las ideas<br>
+<h2>
+        Los negocios crecen<br/>
+        cuando las ideas<br/>
         se convierten en <span>acción.</span>
-      </h2>
-
-      <p>
+</h2>
+<p>
         Creemos en las relaciones de confianza, las alianzas estratégicas y el valor de construir oportunidades de manera colaborativa.
       </p>
-
-      <a class="button button-gold" href="#contacto">
+<a class="button button-gold" href="#contacto">
         Hablemos de negocios <span>↗</span>
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================
+</a>
+</div>
+</section>
+<!-- =====================================
        CONTACTO
   ===================================== -->
-
-  <section class="contact section" id="contacto">
-
-    <div class="section-label">
+<section class="contact section" id="contacto">
+<div class="section-label">
       06 / CONTACTO
     </div>
-
-    <div class="contact-grid">
-
-      <div>
-
-        <h2>
+<div class="contact-grid">
+<div>
+<h2>
           Tu próximo proyecto
           comienza con <span>una conversación.</span>
-        </h2>
-
-        <p>
+</h2>
+<p>
           Si buscas desarrollar una oportunidad comercial, generar alianzas o explorar nuevas posibilidades de negocio, queremos conocerte.
         </p>
-
-      </div>
-
-      <div class="contact-details">
-
-        <p class="dc-contact-label">
+</div>
+<div class="contact-details">
+<p class="dc-contact-label">
           CONVERSEMOS SOBRE TU PROYECTO
         </p>
-
-        <a
-          href="mailto:contactos.manhattan.pro@gmail.com?subject=Consulta%20Desarrollo%20Comercial"
-          class="email">
+<a class="email" href="mailto:contactos.manhattan.pro@gmail.com?subject=Consulta%20Desarrollo%20Comercial">
 
           contactos.manhattan.pro@gmail.com
           <span>↗</span>
-
-        </a>
-
-        <p>
-          Manhattan Pro SPA<br>
+</a>
+<p>
+          Manhattan Pro SPA<br/>
           Desarrollo comercial · Estrategia · Negocios
         </p>
-
-        <a class="dc-back-link" href="pagina.html#servicios">
+<a class="dc-back-link" href="pagina.html#servicios">
           ← Volver a todas nuestras áreas
         </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
+</div>
+</div>
+</section>
 </main>
 <!-- AUTENTICACIÓN MANHATTAN PRO -->
-<div class="auth-modal" id="auth-modal" aria-hidden="true">
-  <div class="auth-backdrop" data-close-auth></div>
-  <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <button class="auth-close" type="button" aria-label="Cerrar ventana" data-close-auth>×</button>
-    <div class="auth-brand-mark">M</div>
-    <p class="auth-eyebrow">MANHATTAN PRO SPA</p>
-    <h2 id="auth-title">Bienvenido a Manhattan Pro</h2>
-    <p class="auth-description" id="auth-description">Accede a tu cuenta o crea una nueva para formar parte de nuestra comunidad.</p>
-    <div class="auth-tabs" role="group" aria-label="Tipo de acceso">
-      <button type="button" class="auth-tab is-active" data-auth-mode="login">Iniciar sesión</button>
-      <button type="button" class="auth-tab" data-auth-mode="register">Registrarse</button>
-    </div>
-    <form id="auth-form">
-      <label class="auth-field" id="auth-name-field" hidden>
-        <span>Nombre completo</span>
-        <input id="auth-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" minlength="2">
-      </label>
-      <label class="auth-field">
-        <span>Correo electrónico</span>
-        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
-      </label>
-      <label class="auth-field" id="auth-password-field">
-        <span>Contraseña</span>
-        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
-      </label>
-      <button class="auth-submit" id="auth-submit" type="submit">Iniciar sesión <span>↗</span></button>
-    </form>
-    <button class="auth-forgot" id="auth-forgot" type="button">¿Olvidaste tu contraseña?</button>
-    <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
-    <p class="auth-legal">Al continuar, aceptas utilizar los servicios de Manhattan Pro SPA de forma responsable.</p>
-  </section>
+<div aria-hidden="true" class="auth-modal" id="auth-modal">
+<div class="auth-backdrop" data-close-auth=""></div>
+<section aria-labelledby="auth-title" aria-modal="true" class="auth-panel" role="dialog">
+<button aria-label="Cerrar ventana" class="auth-close" data-close-auth="" type="button">×</button>
+<div class="auth-brand-mark">M</div>
+<p class="auth-eyebrow">MANHATTAN PRO SPA</p>
+<h2 id="auth-title">Bienvenido a Manhattan Pro</h2>
+<p class="auth-description" id="auth-description">Accede a tu cuenta o crea una nueva para formar parte de nuestra comunidad.</p>
+<div aria-label="Tipo de acceso" class="auth-tabs" role="group">
+<button class="auth-tab is-active" data-auth-mode="login" type="button">Iniciar sesión</button>
+<button class="auth-tab" data-auth-mode="register" type="button">Registrarse</button>
 </div>
-
+<form id="auth-form">
+<label class="auth-field" hidden="" id="auth-name-field">
+<span>Nombre completo</span>
+<input autocomplete="name" id="auth-name" minlength="2" name="name" placeholder="Tu nombre" type="text"/>
+</label>
+<label class="auth-field">
+<span>Correo electrónico</span>
+<input autocomplete="email" id="auth-email" name="email" placeholder="nombre@correo.com" required="" type="email"/>
+</label>
+<label class="auth-field" id="auth-password-field">
+<span>Contraseña</span>
+<input autocomplete="current-password" id="auth-password" minlength="8" name="password" placeholder="Mínimo 8 caracteres" required="" type="password"/>
+</label>
+<button class="auth-submit" id="auth-submit" type="submit">Iniciar sesión <span>↗</span></button>
+</form>
+<button class="auth-forgot" id="auth-forgot" type="button">¿Olvidaste tu contraseña?</button>
+<p aria-live="polite" class="auth-message" id="auth-message" role="status"></p>
+<p class="auth-legal">Al continuar, aceptas utilizar los servicios de Manhattan Pro SPA de forma responsable.</p>
+</section>
+</div>
 <!-- =====================================
      FOOTER
 ===================================== -->
-
 <footer>
-
-  <a class="brand footer-brand" href="pagina.html#inicio">
-
-    <span class="brand-mark">M</span>
-
-    <span>
+<a class="brand footer-brand" href="pagina.html#inicio">
+<span class="brand-mark">M</span>
+<span>
       MANHATTAN <b>PRO</b>
-      <small>INVERSIONES · DESARROLLO · PRODUCCIÓN</small>
-    </span>
-
-  </a>
-
-  <span>
+<small>INVERSIONES · DESARROLLO · PRODUCCIÓN</small>
+</span>
+</a>
+<span>
     © <span id="year"></span> Manhattan Pro SPA. Todos los derechos reservados.
   </span>
-
-  <a href="#inicio" class="back-top">
+<a class="back-top" href="#inicio">
     Volver arriba ↑
   </a>
-
 </footer>
-
-
 <!-- JAVASCRIPT DEL SITIO -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/script.js" defer></script>
-
+<script defer="" src="js/script.js"></script>
 <script>
   const yearElement = document.getElementById("year");
 
@@ -621,7 +410,6 @@
     yearElement.textContent = new Date().getFullYear();
   }
 </script>
-
-  <script src="js/experiencia.js" defer></script>
+<script defer="" src="js/experiencia.js"></script>
 </body>
 </html>

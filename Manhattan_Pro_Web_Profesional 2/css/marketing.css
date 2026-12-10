@@ -18,7 +18,7 @@ footer{padding:35px 8%;background:#131416;color:#bbb;display:flex;align-items:ce
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 /* Identidad visual propia para Marketing Audiovisual */
-.hero{background-image:url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85")}
+.hero{background-image:url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=2000&q=85")}
 .card-brand{background-image:url("https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85")}
 .card-video{background-image:url("https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=900&q=85")}
 .card-digital{background-image:url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85")}
@@ -48,4 +48,103 @@ body.auth-required #auth-modal [data-close-auth] {
 html.mp-auth-pending,
 body.auth-required {
   background: #101010;
+}
+
+
+/* Galería audiovisual: fotografía protagonista, con presencia discreta */
+.gear-showcase {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+.gear-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 24px 0 34px;
+}
+.gear-heading > div { max-width: 720px; }
+.gear-heading h2 {
+  margin: 0 0 14px;
+  color: #f4f1eb;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.gear-heading h2 span { color: #c7a66a; }
+.gear-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255,255,255,.66);
+  line-height: 1.75;
+}
+.gear-index {
+  color: #b99a62;
+  font-size: .67rem;
+  letter-spacing: .17em;
+  white-space: nowrap;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+}
+.gear-card {
+  position: relative;
+  min-width: 0;
+  height: clamp(230px, 29vw, 390px);
+  margin: 0;
+  overflow: hidden;
+  background: #222;
+}
+.gear-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.78));
+  pointer-events: none;
+}
+.gear-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.78);
+  transition: transform .7s ease, filter .7s ease;
+}
+.gear-card:hover img { transform: scale(1.045); filter: saturate(1); }
+.gear-card figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff;
+}
+.gear-card figcaption span {
+  color: #d2b477;
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+.gear-card figcaption strong {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(.9rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .gear-heading { display: block; }
+  .gear-index { display: inline-block; margin-top: 18px; }
+  .gear-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gear-card, .gear-card-large { height: 220px; }
+  .gear-card-large { grid-column: 1 / -1; }
+  .gear-card figcaption { right: 13px; bottom: 14px; left: 13px; gap: 8px; }
+}
+@media (max-width: 420px) {
+  .gear-grid { grid-template-columns: 1fr; }
+  .gear-card, .gear-card-large { height: 235px; grid-column: auto; }
 }

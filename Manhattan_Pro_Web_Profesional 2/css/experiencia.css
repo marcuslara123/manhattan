@@ -22,3 +22,153 @@
 @keyframes mpFade{from{opacity:0}to{opacity:1}}
 @media(max-width:560px){.mp-launcher{right:14px;bottom:14px;padding:9px 13px 9px 9px}.mp-overlay{padding:10px;align-items:flex-end}.mp-panel{border-radius:19px 19px 12px 12px;max-height:94vh;padding:27px 21px}.mp-options{grid-template-columns:1fr}.mp-option{min-height:60px}.mp-panel h2{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.mp-launcher,.mp-option,.mp-overlay{animation:none;transition:none}}
+
+
+/* Galería audiovisual: fotografía protagonista, con presencia discreta */
+.gear-showcase {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+.gear-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 24px 0 34px;
+}
+.gear-heading > div { max-width: 720px; }
+.gear-heading h2 {
+  margin: 0 0 14px;
+  color: #f4f1eb;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.gear-heading h2 span { color: #c7a66a; }
+.gear-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255,255,255,.66);
+  line-height: 1.75;
+}
+.gear-index {
+  color: #b99a62;
+  font-size: .67rem;
+  letter-spacing: .17em;
+  white-space: nowrap;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+}
+.gear-card {
+  position: relative;
+  min-width: 0;
+  height: clamp(230px, 29vw, 390px);
+  margin: 0;
+  overflow: hidden;
+  background: #222;
+}
+.gear-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(0,0,0,.78));
+  pointer-events: none;
+}
+.gear-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.78);
+  transition: transform .7s ease, filter .7s ease;
+}
+.gear-card:hover img { transform: scale(1.045); filter: saturate(1); }
+.gear-card figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff;
+}
+.gear-card figcaption span {
+  color: #d2b477;
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+.gear-card figcaption strong {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(.9rem, 1.3vw, 1.08rem);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .gear-heading { display: block; }
+  .gear-index { display: inline-block; margin-top: 18px; }
+  .gear-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gear-card, .gear-card-large { height: 220px; }
+  .gear-card-large { grid-column: 1 / -1; }
+  .gear-card figcaption { right: 13px; bottom: 14px; left: 13px; gap: 8px; }
+}
+@media (max-width: 420px) {
+  .gear-grid { grid-template-columns: 1fr; }
+  .gear-card, .gear-card-large { height: 235px; grid-column: auto; }
+}
+
+
+/* Refuerzo editorial audiovisual compartido por las cinco páginas */
+.gear-showcase { background: radial-gradient(ellipse at 82% 12%, rgba(199,166,106,.10), transparent 34%), #101010; }
+.gear-card { border: 1px solid rgba(199,166,106,.18); }
+.gear-card img { object-position: center; }
+.gear-card:focus-within, .gear-card:hover { border-color: rgba(199,166,106,.62); }
+
+
+/* Composiciones editoriales distintas por sección: cada página tiene su propio ritmo visual. */
+.gear-layout-cinema .gear-grid { grid-template-columns: 1.2fr .9fr .9fr; }
+.gear-layout-cinema .gear-card { height: clamp(250px, 25vw, 340px); }
+.gear-layout-cinema .gear-card-large { height: clamp(320px, 34vw, 455px); }
+.gear-layout-cinema .gear-card:nth-child(2) { margin-top: 42px; }
+.gear-layout-cinema .gear-card:nth-child(3) { margin-top: 84px; }
+
+.gear-layout-production .gear-grid { grid-template-columns: 1fr 1.25fr 1fr; align-items: start; }
+.gear-layout-production .gear-card { height: clamp(220px, 24vw, 330px); }
+.gear-layout-production .gear-card:nth-child(2) { height: clamp(290px, 32vw, 430px); }
+.gear-layout-production .gear-card:nth-child(3) { margin-top: 58px; }
+
+.gear-layout-investment .gear-grid { grid-template-columns: .9fr 1.35fr .85fr; align-items: center; }
+.gear-layout-investment .gear-card { height: clamp(220px, 23vw, 315px); }
+.gear-layout-investment .gear-card:nth-child(2) { height: clamp(330px, 36vw, 480px); }
+.gear-layout-investment .gear-card:nth-child(3) { height: clamp(200px, 21vw, 285px); }
+
+.gear-layout-marketing .gear-grid { grid-template-columns: 1.45fr 1fr; grid-template-rows: auto auto; }
+.gear-layout-marketing .gear-card:first-child { grid-row: span 2; height: clamp(360px, 42vw, 540px); }
+.gear-layout-marketing .gear-card:nth-child(2), .gear-layout-marketing .gear-card:nth-child(3) { height: clamp(170px, 19vw, 245px); }
+
+.gear-layout-live .gear-grid { grid-template-columns: 1fr 1fr 1fr; }
+.gear-layout-live .gear-card { height: clamp(240px, 28vw, 370px); }
+.gear-layout-live .gear-card:first-child { height: clamp(290px, 34vw, 450px); }
+.gear-layout-live .gear-card:nth-child(2) { margin-top: 46px; }
+.gear-layout-live .gear-card:nth-child(3) { margin-top: 92px; }
+
+@media (max-width: 760px) {
+  .gear-layout-cinema .gear-card:nth-child(2), .gear-layout-cinema .gear-card:nth-child(3),
+  .gear-layout-production .gear-card:nth-child(3), .gear-layout-live .gear-card:nth-child(2), .gear-layout-live .gear-card:nth-child(3) { margin-top: 0; }
+  .gear-layout-production .gear-grid, .gear-layout-investment .gear-grid, .gear-layout-live .gear-grid { grid-template-columns: 1fr 1fr; }
+  .gear-layout-production .gear-card:nth-child(2), .gear-layout-investment .gear-card:nth-child(2) { height: 220px; }
+  .gear-layout-investment .gear-card:nth-child(3) { height: 220px; }
+  .gear-layout-marketing .gear-grid { grid-template-columns: 1fr 1fr; }
+  .gear-layout-marketing .gear-card:first-child { grid-row: auto; grid-column: 1 / -1; height: 280px; }
+  .gear-layout-marketing .gear-card:nth-child(2), .gear-layout-marketing .gear-card:nth-child(3) { height: 220px; }
+}
+@media (max-width: 420px) {
+  .gear-layout-production .gear-grid, .gear-layout-investment .gear-grid, .gear-layout-live .gear-grid,
+  .gear-layout-marketing .gear-grid { grid-template-columns: 1fr; }
+  .gear-layout-marketing .gear-card:first-child { grid-column: auto; }
+}
