@@ -1,0 +1,98 @@
+
+/* =========================================================
+   MANHATTAN PRO — MOTION SYSTEM
+   Movimiento editorial, elegante y accesible.
+========================================================= */
+:root{
+  --mp-motion-gold:#c8a96a;
+  --mp-motion-ease:cubic-bezier(.22,.75,.25,1);
+  --mp-motion-progress:0%;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{overflow-x:hidden}
+::selection{background:rgba(200,169,106,.35);color:#fff}
+
+/* Barra superior de lectura */
+.mp-scroll-progress{position:fixed;z-index:1200;top:0;left:0;width:100%;height:2px;background:rgba(200,169,106,.12);pointer-events:none}
+.mp-scroll-progress span{display:block;width:var(--mp-motion-progress);height:100%;background:linear-gradient(90deg,#8d6d35,#f3d99d,#c8a96a);box-shadow:0 0 12px #c8a96a99;transition:width .08s linear}
+
+/* Entrada cinematográfica del hero */
+.hero,.dc-hero{isolation:isolate}
+.hero .hero-content,.dc-hero .hero-content{animation:mpHeroEnter 1.05s var(--mp-motion-ease) both}
+.hero .hero-foot{animation:mpFadeUp .9s .35s var(--mp-motion-ease) both}
+.hero .eyebrow{animation:mpFadeUp .8s .12s var(--mp-motion-ease) both}
+.hero h1,.dc-hero h1{text-wrap:balance}
+.hero h1 em,.dc-hero h1 em{display:inline-block;animation:mpGoldShimmer 7s 1.2s ease-in-out infinite}
+.hero::after,.dc-hero::after{content:"";position:absolute;z-index:0;pointer-events:none;width:min(58vw,720px);aspect-ratio:1;border:1px solid rgba(200,169,106,.12);border-radius:50%;right:-18%;top:10%;box-shadow:0 0 0 35px rgba(200,169,106,.025),0 0 0 70px rgba(200,169,106,.018);animation:mpOrbit 34s linear infinite}
+.hero-content{position:relative;z-index:2}
+
+/* Revelado al desplazarse */
+.mp-reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .85s var(--mp-motion-ease),transform .85s var(--mp-motion-ease);transition-delay:var(--mp-reveal-delay,0ms);will-change:opacity,transform}
+.mp-reveal.mp-in-view{opacity:1;transform:translate3d(0,0,0)}
+.mp-reveal-left{transform:translate3d(-34px,0,0)}
+.mp-reveal-right{transform:translate3d(34px,0,0)}
+.mp-reveal-left.mp-in-view,.mp-reveal-right.mp-in-view{transform:translate3d(0,0,0)}
+
+/* Tarjetas con profundidad e iluminación */
+.service-card,.gear-card,.dc-service-card,.dc-value-card,.dc-step,.process-card,.value-card,.feature-card{
+  --mp-tilt-x:0deg;--mp-tilt-y:0deg;--mp-glow-x:50%;--mp-glow-y:50%;
+  transform:perspective(900px) rotateX(var(--mp-tilt-x)) rotateY(var(--mp-tilt-y));
+  transition:transform .35s var(--mp-motion-ease),border-color .35s ease,box-shadow .35s ease,filter .35s ease;
+  transform-style:preserve-3d;
+}
+.service-card::after,.gear-card::after,.dc-service-card::after,.dc-value-card::after,.dc-step::after,.process-card::after,.value-card::after,.feature-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;
+  background:radial-gradient(360px circle at var(--mp-glow-x) var(--mp-glow-y),rgba(200,169,106,.17),transparent 58%);
+  transition:opacity .35s ease
+}
+.service-card:hover::after,.gear-card:hover::after,.dc-service-card:hover::after,.dc-value-card:hover::after,.dc-step:hover::after,.process-card:hover::after,.value-card:hover::after,.feature-card:hover::after{opacity:1}
+.service-card:hover,.gear-card:hover,.dc-service-card:hover,.dc-value-card:hover,.dc-step:hover,.process-card:hover,.value-card:hover,.feature-card:hover{
+  border-color:rgba(200,169,106,.65);box-shadow:0 22px 55px rgba(0,0,0,.2),0 0 28px rgba(200,169,106,.09);filter:saturate(1.08)
+}
+.gear-card img{transition:transform .9s var(--mp-motion-ease),filter .6s ease}
+.gear-card:hover img{transform:scale(1.075);filter:contrast(1.06) saturate(1.12)}
+.gear-card figcaption{transition:transform .4s var(--mp-motion-ease)}
+.gear-card:hover figcaption{transform:translateY(-5px)}
+
+/* Botones con respuesta táctil */
+.button,.nav-cta,.text-link,.mp-launcher,.mp-next{position:relative;overflow:hidden}
+.button::after,.nav-cta::after{content:"";position:absolute;inset:-2px;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transition:transform .7s ease;pointer-events:none}
+.button:hover::after,.nav-cta:hover::after{transform:translateX(130%) skewX(-18deg)}
+.mp-ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:mpRipple .65s ease-out forwards}
+
+/* Cabecera al desplazarse */
+.site-header.mp-scrolled{position:fixed;top:0;left:0;right:0;height:74px;background:rgba(13,13,12,.91);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(200,169,106,.28);box-shadow:0 12px 35px rgba(0,0,0,.18);animation:mpHeaderDrop .35s ease both}
+.site-header{transition:height .3s ease,background .3s ease,border-color .3s ease}
+
+/* Indicador de enfoque y microdetalles */
+.mp-cursor-glow{position:fixed;z-index:0;pointer-events:none;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,106,.055),transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s ease}
+body.mp-pointer-active .mp-cursor-glow{opacity:1}
+a,button{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid var(--mp-motion-gold)!important;outline-offset:4px}
+
+/* Animaciones */
+@keyframes mpHeroEnter{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes mpFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mpGoldShimmer{0%,75%,100%{text-shadow:0 0 0 rgba(200,169,106,0)}85%{text-shadow:0 0 25px rgba(200,169,106,.35)}}
+@keyframes mpOrbit{to{transform:rotate(360deg)}}
+@keyframes mpRipple{to{transform:scale(4);opacity:0}}
+@keyframes mpHeaderDrop{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+
+/* Accesibilidad y móviles */
+@media(max-width:760px){
+ .hero::after,.dc-hero::after{width:95vw;right:-48%;top:22%}
+ .mp-cursor-glow{display:none}
+ .mp-reveal{transform:translate3d(0,22px,0)}
+ .mp-reveal-left,.mp-reveal-right{transform:translate3d(0,22px,0)}
+ .site-header.mp-scrolled{height:68px}
+}
+@media(hover:none),(pointer:coarse){
+ .service-card,.gear-card,.dc-service-card,.dc-value-card,.dc-step,.process-card,.value-card,.feature-card{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .mp-reveal{opacity:1!important;transform:none!important}
+ .hero .hero-content,.dc-hero .hero-content,.hero .hero-foot,.hero .eyebrow{animation:none!important}
+ .hero::after,.dc-hero::after{animation:none!important}
+}

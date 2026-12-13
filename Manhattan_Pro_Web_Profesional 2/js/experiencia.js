@@ -18,6 +18,17 @@
       </section>
     </div>`;
   document.body.appendChild(root);
+  const launcher = root.querySelector('.mp-launcher');
+  if (launcher) {
+    Object.assign(launcher.style, {
+      position: 'fixed',
+      zIndex: '2000',
+      right: '26px',
+      bottom: '25px',
+      top: 'auto',
+      left: 'auto'
+    });
+  }
   const overlay=root.querySelector('.mp-overlay'), content=root.querySelector('.mp-content');
   const bars=[...root.querySelectorAll('.mp-progress span')];
   const answers={goal:null,stage:null,priority:null};

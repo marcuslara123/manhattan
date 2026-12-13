@@ -172,3 +172,23 @@
   .gear-layout-marketing .gear-grid { grid-template-columns: 1fr; }
   .gear-layout-marketing .gear-card:first-child { grid-column: auto; }
 }
+
+
+/* FIX DEFINITIVO: el lanzador del Radar permanece fijo durante todo el scroll.
+   Se declara al final para ganar a reglas anteriores de experiencia/motion. */
+.mp-launcher{
+  position:fixed!important;
+  z-index:2000!important;
+  right:26px!important;
+  bottom:25px!important;
+  top:auto!important;
+  left:auto!important;
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform:translateZ(0);
+  will-change:transform;
+}
+@media(max-width:760px){
+  .mp-launcher{right:14px!important;bottom:14px!important}
+}
