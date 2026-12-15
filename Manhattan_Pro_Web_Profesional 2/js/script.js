@@ -37,6 +37,8 @@
     let client = null;
     let currentUser = null;
     let authReady = false;
+    const recoveryRequested = new URLSearchParams(window.location.search).has("reset-password") || window.location.hash.includes("type=recovery");
+    let recoverySessionReady = false;
 
     function showMessage(text = "", type = "info") {
       if (!message) return;
@@ -235,10 +237,20 @@
           showMessage("Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.", "success");
         } else if (mode === "update-password") {
           if (password.length < 8) throw new Error("La nueva contraseña debe tener al menos 8 caracteres.");
+
+          // No ejecutar updateUser hasta confirmar que el enlace creó una sesión.
+          // getSession también espera a que Supabase procese el callback OAuth/PKCE de la URL.
+          const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+          if (sessionError) throw sessionError;
+          if (!sessionData?.session) {
+            throw new Error("No hay una sesión de recuperación activa. Solicita un enlace nuevo y ábrelo en este mismo navegador.");
+          }
+
           const { error } = await supabase.auth.updateUser({ password });
           if (error) throw error;
-          showMessage("Contraseña actualizada. Ya puedes acceder a Manhattan Pro.", "success");
-          setMode("login");
+          recoverySessionReady = false;
+          showMessage("Contraseña actualizada correctamente. Tu sesión sigue activa; ya puedes continuar.", "success");
+          updateAuthUI(sessionData.session.user);
         }
       } catch (error) {
         console.error("Manhattan Pro Auth:", error);
@@ -252,30 +264,48 @@
       }
     });
 
-    // getSession es la comprobación correcta: una sesión ausente es un estado
-    // normal para visitantes nuevos, no un error que deba llenar la consola.
+    // Supabase procesa el enlace de recuperación al inicializar el cliente.
+    // Esperamos getSession() antes de mostrar el formulario de nueva contraseña.
     try {
       const supabase = getClient();
 
       supabase.auth.onAuthStateChange((event, session) => {
-        updateAuthUI(session?.user || null);
-        if (event === "PASSWORD_RECOVERY") {
+        if (event === "PASSWORD_RECOVERY" && session) {
+          recoverySessionReady = true;
+          updateAuthUI(session.user);
           openModal("update-password");
+          showMessage("Enlace validado. Ahora puedes definir tu nueva contraseña.", "success");
+          return;
         }
+        updateAuthUI(session?.user || null);
       });
 
       supabase.auth.getSession().then(({ data, error }) => {
-        if (error) {
-          console.error("Manhattan Pro: no se pudo verificar la sesión.", error.message);
-          updateAuthUI(null);
-          showMessage("No se pudo verificar tu sesión. Inicia sesión nuevamente.", "error");
-          return;
+        if (error) throw error;
+        const session = data?.session || null;
+        updateAuthUI(session?.user || null);
+
+        if (recoveryRequested) {
+          if (session) {
+            recoverySessionReady = true;
+            openModal("update-password");
+            showMessage("Sesión de recuperación detectada. Introduce tu nueva contraseña.", "success");
+          } else {
+            setMode("reset");
+            openModal("reset");
+            showMessage("No se encontró una sesión de recuperación válida. Solicita un enlace nuevo y ábrelo desde el mismo navegador donde utilizas Manhattan Pro.", "error");
+          }
         }
-        updateAuthUI(data?.session?.user || null);
       }).catch(error => {
         console.error("Manhattan Pro getSession:", error);
         updateAuthUI(null);
-        showMessage("No se pudo verificar la sesión. Inicia sesión nuevamente.", "error");
+        if (recoveryRequested) {
+          setMode("reset");
+          openModal("reset");
+          showMessage("No se pudo validar el enlace de recuperación. Solicita uno nuevo e inténtalo otra vez.", "error");
+        } else {
+          showMessage("No se pudo verificar tu sesión. Inicia sesión nuevamente.", "error");
+        }
       });
     } catch (error) {
       console.error("Manhattan Pro Supabase:", error);
@@ -283,13 +313,10 @@
       showMessage(error.message || "No se pudo inicializar el acceso. Recarga la página.", "error");
     }
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.has("reset-password") || window.location.hash.includes("type=recovery")) {
-      setMode("update-password");
-      openModal("update-password");
-    } else {
-      setMode("login");
-    }
+    // No abrir el formulario de cambio de contraseña solo porque exista el parámetro
+    // reset-password=true: la sesión debe estar confirmada primero.
+    if (!recoveryRequested) setMode("login");
+
   }
 
   if (document.readyState === "loading") {
