@@ -17,6 +17,7 @@
 <link href="img/favicon.png" rel="icon" type="image/png"/>
 <link href="img/favicon.png" rel="apple-touch-icon"/>
 <link href="css/manhattan-motion.css" rel="stylesheet"/>
+<link href="css/manhattan-responsive-fix.css" rel="stylesheet"/>
 </head>
 <body>
 <header class="site-header">
@@ -24,7 +25,7 @@
 <span class="brand-mark">M</span>
 <span>MANHATTAN <b>PRO</b><small>INVERSIONES · DESARROLLO · PRODUCCIÓN</small></span>
 </a>
-<button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menu-toggle" type="button">☰</button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button" id="menu-toggle" type="button">☰</button>
 <nav aria-label="Navegación principal" id="nav">
 <a href="pagina.html">Inicio</a>
 <a href="#nosotros">Nosotros</a>
@@ -182,18 +183,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer="" src="js/script.js"></script>
 <script defer="" src="js/experiencia.js"></script>
-<script>
-  const menuButton=document.getElementById('menu-toggle');
-  const nav=document.getElementById('nav');
-  menuButton?.addEventListener('click',()=>{
-    const opened=nav.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded',String(opened));
-  });
-  nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');
-  }));
-  document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+
 <script defer src="js/manhattan-motion.js"></script>
+<script defer src="js/manhattan-responsive-fix.js"></script>
 </body>
 </html>

@@ -1,0 +1,37 @@
+/* MANHATTAN PRO — ajustes globales de responsive y navegación móvil */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:320px}
+img,svg,video,canvas,iframe{max-width:100%}
+img,video{height:auto}
+main,header,footer,section,article,aside,nav,figure,.container,.section,.hero-content,.gear-grid,.gear-heading,.contact-grid,.intro-grid{min-width:0}
+.grid,.service-grid,.gear-grid,.intro-grid,.contact-grid,.process-grid{min-width:0}
+input,textarea,select,button{max-width:100%;font:inherit}
+h1,h2,h3,h4,p,a,li,span,strong{overflow-wrap:anywhere}
+.site-header{z-index:1200}
+.menu-toggle{position:relative;z-index:1202;cursor:pointer;pointer-events:auto;touch-action:manipulation;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+@media(max-width:800px){
+  .site-header{height:76px!important;padding-left:5%!important;padding-right:5%!important;position:absolute;left:0;right:0;width:100%;}
+  .menu-toggle{display:flex!important;flex:0 0 44px;color:#fff!important;background:rgba(15,16,17,.45)!important;border:1px solid rgba(200,169,106,.45)!important;border-radius:3px;font-size:25px!important;line-height:1}
+  .site-header nav#nav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;max-height:calc(100vh - 76px);overflow-y:auto;overflow-x:hidden;background:#151618!important;padding:22px 6%!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;border-bottom:1px solid rgba(200,169,106,.35);box-shadow:0 18px 35px rgba(0,0,0,.35);z-index:1201!important;visibility:hidden;opacity:0;pointer-events:none}
+  .site-header nav#nav.open{display:flex!important;visibility:visible;opacity:1;pointer-events:auto}
+  .site-header nav#nav>a,.site-header nav#nav>button,.site-header nav#nav>.auth-user-label{width:100%;max-width:100%;text-align:center;justify-content:center}
+  .site-header nav#nav>a{padding:10px 8px}
+  .hero,.dc-hero{width:100%;max-width:100%;overflow:hidden}
+  .hero-content,.dc-hero .hero-content{width:100%;max-width:100%;min-width:0}
+  .hero h1,.dc-hero h1{max-width:100%;font-size:clamp(36px,10vw,64px);line-height:1.08}
+  .hero-foot{gap:12px;flex-wrap:wrap}
+  .section,.gear-showcase{padding-left:6%!important;padding-right:6%!important}
+  .service-grid,.gear-grid,.intro-grid,.contact-grid,.process-grid,.dc-grid,.dc-services-grid{grid-template-columns:minmax(0,1fr)!important}
+  .service-card,.gear-card,.dc-service-card,.dc-value-card,.dc-step{min-width:0;max-width:100%}
+  .gear-card img{width:100%;object-fit:cover}
+  .email{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  footer{width:100%;max-width:100%;min-width:0}
+}
+@media(max-width:380px){
+  .brand{gap:8px;font-size:13px!important;letter-spacing:.04em!important}
+  .brand-mark{width:32px!important;height:32px!important;flex:0 0 32px}
+  .brand small{font-size:7px!important;letter-spacing:.1em!important}
+  .hero h1,.dc-hero h1{font-size:clamp(33px,9.5vw,42px)}
+  .section{padding-left:5%!important;padding-right:5%!important}
+}
