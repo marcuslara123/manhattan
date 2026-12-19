@@ -1,4 +1,4 @@
-/* Manhattan Pro SPA — autenticación obligatoria con Supabase */
+/* Manhattan Pro SPA — autenticación opcional con Supabase */
 (() => {
   "use strict";
 
@@ -71,7 +71,7 @@
         title.textContent = registering ? "Crea tu cuenta"
           : resetting ? "Recuperar contraseña"
           : updating ? "Define una nueva contraseña"
-          : "Acceso exclusivo Manhattan Pro";
+          : "Bienvenido a Manhattan Pro";
       }
       if (description) {
         description.textContent = registering
@@ -80,7 +80,7 @@
             ? "Te enviaremos un enlace para restablecer tu contraseña."
             : updating
               ? "Introduce una nueva contraseña para recuperar el acceso."
-              : "Inicia sesión para continuar. El acceso a la plataforma está reservado para miembros.";
+              : "Accede a tu cuenta o crea una nueva para formar parte de nuestra comunidad.";
       }
       if (submitButton) {
         submitButton.innerHTML = `${registering ? "Crear cuenta" : resetting ? "Enviar enlace" : updating ? "Actualizar contraseña" : "Iniciar sesión"} <span>↗</span>`;
@@ -97,8 +97,6 @@
     }
 
     function closeModal() {
-      // La ventana solo se puede cerrar cuando existe una sesión válida.
-      if (!currentUser || !authReady) return;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("auth-lock-scroll", "auth-required");
@@ -110,8 +108,6 @@
       currentUser = user || null;
       const signedIn = Boolean(currentUser);
       document.documentElement.classList.remove("mp-auth-pending");
-      document.body.classList.toggle("auth-required", !signedIn);
-      document.body.classList.toggle("auth-lock-scroll", !signedIn);
 
       if (loginButton) loginButton.hidden = signedIn;
       if (registerButton) registerButton.hidden = signedIn;
@@ -129,20 +125,18 @@
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("auth-required", "auth-lock-scroll");
       } else {
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("auth-required", "auth-lock-scroll");
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("auth-required", "auth-lock-scroll");
       }
     }
 
-    // El acceso obligatorio se aplica antes de resolver la sesión: evita mostrar
-    // brevemente el contenido privado a visitantes sin autenticar.
-    authReady = false;
+    // La página es pública. El modal solo se abre cuando el visitante
+    // selecciona iniciar sesión/registrarse o utiliza recuperación de contraseña.
     currentUser = null;
-    
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    closeControls.forEach(control => { control.hidden = true; });
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    closeControls.forEach(control => { control.hidden = false; });
 
     loginButton?.addEventListener("click", () => openModal("login"));
     registerButton?.addEventListener("click", () => openModal("register"));
@@ -151,10 +145,7 @@
     forgotButton?.addEventListener("click", () => setMode("reset"));
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !currentUser) {
-        event.preventDefault();
-        event.stopPropagation();
-      } else if (event.key === "Escape" && modal.getAttribute("aria-hidden") === "false") {
+      if (event.key === "Escape" && modal.getAttribute("aria-hidden") === "false") {
         closeModal();
       }
     });
@@ -220,7 +211,7 @@
             showMessage("¡Cuenta creada! Bienvenido a Manhattan Pro.", "success");
             updateAuthUI(data.user);
           } else {
-            showMessage("Registro recibido. Revisa tu correo y confirma tu dirección para activar el acceso. La plataforma permanecerá bloqueada hasta confirmar e iniciar sesión.", "success");
+            showMessage("Registro recibido. Revisa tu correo y confirma tu dirección para activar tu cuenta.", "success");
           }
         } else if (mode === "login") {
           if (!password) throw new Error("Introduce tu contraseña.");
