@@ -139,7 +139,7 @@
     // brevemente el contenido privado a visitantes sin autenticar.
     authReady = false;
     currentUser = null;
-    document.body.classList.add("auth-required", "auth-lock-scroll");
+    
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     closeControls.forEach(control => { control.hidden = true; });
